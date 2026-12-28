@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xgo AI Cost Saver v1000.0</title><style>*{box-sizing:border-box}body{margin:0;background:#050807;color:#d7ffe0;font-family:ui-monospace,Menlo,Consolas,monospace}
+a{color:#5dff9a}.rail{position:fixed;left:0;top:0;bottom:0;width:64px;background:#0a120d;border-right:1px solid #1e3a28;display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:8px;overflow-y:auto;z-index:10}
+.rail button{width:48px;min-height:52px;background:#101c14;color:#d7ffe0;border:1px solid #234632;border-radius:12px;cursor:pointer;font-size:18px}
+.rail button small{display:block;font-size:8px}.rail button.active{background:#14532d;border-color:#5dff9a}
+main{margin-left:64px;padding:18px 14px 60px;max-width:980px}.hero,.card{background:#0a120d;border:1px solid #1e3a28;border-radius:16px;padding:18px;margin:0 0 16px}
+h1{font-size:28px;line-height:1.15}h2{color:#5dff9a}.badge{display:inline-block;border:1px solid #5dff9a;border-radius:999px;padding:3px 10px;font-size:12px;margin:2px}
+.warn{border-left:4px solid #ffb020;background:#171207;padding:12px;border-radius:8px}.honest{border-left:4px solid #5dff9a;background:#07170d;padding:12px;border-radius:8px}
+pre{background:#020403;border:1px solid #234632;border-radius:8px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+label{display:block;margin:10px 0}input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #234632;background:#020403;color:#d7ffe0;font:inherit}
+button.action{background:#14532d;color:#fff;border:1px solid #5dff9a;border-radius:10px;padding:12px 16px;cursor:pointer;font:inherit;margin:4px 4px 4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.check input{width:auto;margin-top:4px}
+@media(max-width:480px){main{padding:14px 10px 50px}h1{font-size:24px}.rail{width:58px}main{margin-left:58px}}
+</style></head>
+<body><nav class="rail" aria-label="Sections"><button data-go="home" aria-label="Home">🏠<small>Home</small></button><button data-go="cloud" aria-label="Cloud">☁️<small>Cloud</small></button><button data-go="local" aria-label="Local">💻<small>Local</small></button><button data-go="calc" aria-label="Calc">🧮<small>Calc</small></button><button data-go="tips" aria-label="Tips">💡<small>Tips</small></button><button data-go="guide" aria-label="Guide">📖<small>Guide</small></button></nav>
+<main><header class="hero"><span class="badge">Xgo</span><span class="badge">v1000.0</span><span class="badge">US$19</span><span class="badge">Offline-first</span>
+<h1>Xgo AI Cost Saver</h1><p>Compare local vs cloud AI costs with your own numbers. Savings calculator, honest estimates only.</p>
+<div class="honest"><strong>Honest limits:</strong> <span id="honest"></span></div>
+<p>By Joel Garland / Xgo. Ask first before coding — open an issue, pull request only, moelzy merges.</p></header>
+<section class="card" id="home"><h2>🏠 Home</h2><p>Compare local vs cloud AI costs using <strong>your own numbers</strong>. Honest estimates only — this page knows no live prices.</p></section>
+<section class="card" id="cloud"><h2>☁️ Cloud</h2><label>Cloud subscription per month (A$)<input id="c-sub" type="number" value="30" min="0"></label>
+<label>Cloud API cost per month (A$)<input id="c-api" type="number" value="0" min="0"></label>
+<label>Months to compare<input id="c-months" type="number" value="12" min="1"></label></section>
+<section class="card" id="local"><h2>💻 Local</h2><label>Hardware cost if buying (A$, 0 if you own it)<input id="l-hw" type="number" value="0" min="0"></label>
+<label>Electricity per month estimate (A$)<input id="l-power" type="number" value="5" min="0"></label>
+<label>Your setup time hours<input id="l-hours" type="number" value="2" min="0"></label>
+<label>Your time value per hour (A$)<input id="l-rate" type="number" value="0" min="0"></label></section>
+<section class="card" id="calc"><h2>🧮 Calc</h2><button class="action" id="calc">Calculate savings</button><div id="result"><p>Enter your numbers, then calculate.</p></div>
+<p class="warn">Estimates only. Cloud prices, electricity and hardware vary. Local models can be slower or less capable — cost is not the only factor.</p></section>
+<section class="card" id="tips"><h2>💡 Tips</h2><ul><li>Use hardware you already own first — that is usually the biggest saving.</li><li>Count electricity honestly, even if it is small.</li><li>Small local models suit everyday tasks; keep cloud for hard jobs if needed.</li><li>Subscriptions you rarely use are the first thing to review.</li><li>Re-check your numbers every few months as prices change.</li><li>Privacy and offline access have value beyond dollars.</li><li>Do not buy hardware based on this estimate alone.</li><li>Keep receipts and licences for anything you buy.</li></ul></section>
+<section class="card" id="guide"><h2>📖 Guide</h2><ol><li>Enter what cloud AI really costs you each month.</li><li>Enter local hardware, power and setup time.</li><li>Pick a comparison period, like 12 months.</li><li>Tap Calculate and read both totals.</li><li>Decide with quality, privacy and convenience in mind too.</li></ol></section>
+
+<footer class="card"><p>© Joel Garland / Xgo. All Rights Reserved. Works offline in your browser. No account, no cloud, no tracking in this page.</p></footer>
+</main><script>
+document.querySelectorAll('.rail button').forEach(b=>b.onclick=()=>{document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'});document.querySelectorAll('.rail button').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
+
+document.getElementById('honest').textContent='Estimates from numbers you enter only. No live pricing, no financial advice, no guarantee of savings. Local quality/speed differ from cloud.';
+const num=id=>Math.max(0,parseFloat(document.getElementById(id).value)||0);
+function calc(){const months=Math.max(1,num('c-months'));const cloud=(num('c-sub')+num('c-api'))*months;const local=num('l-hw')+num('l-power')*months+num('l-hours')*num('l-rate');const diff=cloud-local;
+const verdict=diff>0?'Local is cheaper on these numbers by A$'+diff.toFixed(2):diff<0?'Cloud is cheaper on these numbers by A$'+Math.abs(diff).toFixed(2):'Exactly even on these numbers';
+const breakeven=(num('c-sub')+num('c-api')-num('l-power'))>0?Math.ceil((num('l-hw')+num('l-hours')*num('l-rate'))/(num('c-sub')+num('c-api')-num('l-power'))):null;
+document.getElementById('result').innerHTML='<p>Cloud total: <strong>A$'+cloud.toFixed(2)+'</strong> over '+months+' months</p><p>Local total: <strong>A$'+local.toFixed(2)+'</strong></p><p><strong>'+verdict+'</strong></p>'+(breakeven?'<p>Break-even around month '+breakeven+' on these estimates.</p>':'<p>No break-even on these numbers.</p>');return{cloud,local,diff,months}}
+['c-sub','c-api','c-months','l-hw','l-power','l-hours','l-rate'].forEach(id=>{const el=document.getElementById(id);const saved=localStorage.getItem('xgo-cost-'+id);if(saved!==null)el.value=saved;el.oninput=()=>{localStorage.setItem('xgo-cost-'+id,el.value);calc()}});
+document.getElementById('calc').onclick=calc;calc();
+
+</script></body></html>
